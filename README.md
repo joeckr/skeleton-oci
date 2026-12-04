@@ -125,7 +125,10 @@ Commits must follow the [Conventional Commits](https://www.conventionalcommits.o
 - `feat!: breaking change` -> Triggers a **major** release.
 - `chore:`, `docs:`, `ci:`, `test:`, `refactor:` -> Maintenance changes (no release bump).
 
-Upon merging to `main`, `release.yml` automatically computes the next version, updates `version` and `appVersion` in `deploy/helm/Chart.yaml`, creates a Git tag and GitHub Release, builds and pushes the multi-architecture OCI image to GHCR, and packages and pushes the Helm chart to GHCR.
+Upon merging to `main`, `release.yml` automatically computes the next version, updates `version` and `appVersion` in `deploy/helm/Chart.yaml`, creates a Git tag and GitHub Release, and validates the multi-architecture OCI image build and Helm chart packaging.
+
+> [!IMPORTANT]
+> **Dry-Run Enabled by Default in Skeleton**: In [`.github/workflows/release.yml`](.github/workflows/release.yml), both the `build` (OCI image) and `helm` jobs default to `dry-run: true` so placeholder skeleton artifacts are not published to GHCR. Once you have created a real project from this template and are ready to build and release, remove `dry-run: true` from `build` (and from `helm` if you want the chart published to GHCR; leave `dry-run: true` on `helm` if the chart is reference-only).
 
 ## Support
 
