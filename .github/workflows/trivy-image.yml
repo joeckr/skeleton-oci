@@ -14,6 +14,6 @@ jobs:
       contents: read
       packages: read
       security-events: write
-    uses: joeckr/ci-templates/.github/workflows/trivy-image.yml@3ae6caae7baab5199275b3563308009a6ef01e3e  # v1.25.3
+    uses: joeckr/ci-templates/.github/workflows/trivy-image.yml@b55523e643c35fb492416f3008dc4a56d4d5dd64  # v1.26.0
     with:
       image-ref: 'ghcr.io/joeckr/oci-modified:latest'
