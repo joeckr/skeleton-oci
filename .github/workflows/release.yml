@@ -5,15 +5,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-caller-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     permissions:
       contents: write
-    uses: joeckr/ci-templates/.github/workflows/semantic.yml@b55523e643c35fb492416f3008dc4a56d4d5dd64  # v1.26.0
+    uses: joeckr/ci-templates/.github/workflows/semantic.yml@23487c7170e8c3b957e44f3e7f157bac042f78fb  # v1.28.0
     with:
       chart-path: 'deploy/helm'
-      dependabot-semver: true
-
   build:
     needs: [release]
     if: needs.release.outputs.released == 'true' || github.event_name == 'workflow_dispatch'
@@ -22,7 +24,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: joeckr/ci-templates/.github/workflows/build-oci.yml@b55523e643c35fb492416f3008dc4a56d4d5dd64  # v1.26.0
+    uses: joeckr/ci-templates/.github/workflows/build-oci.yml@23487c7170e8c3b957e44f3e7f157bac042f78fb  # v1.28.0
     with:
       image: 'oci-modified'
       version: ${{ needs.release.outputs.version }}
@@ -35,7 +37,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: joeckr/ci-templates/.github/workflows/push-helm-ghcr.yml@b55523e643c35fb492416f3008dc4a56d4d5dd64  # v1.26.0
+    uses: joeckr/ci-templates/.github/workflows/push-helm-ghcr.yml@23487c7170e8c3b957e44f3e7f157bac042f78fb  # v1.28.0
     with:
       charts-dir: 'deploy/helm'
       # Remove dry-run once ready to publish this Helm chart to GHCR (leave dry-run: true for reference-only charts)

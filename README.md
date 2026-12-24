@@ -18,16 +18,15 @@ A starter skeleton repository for taking prebuilt, open-source container images 
 - **Structured Documentation (`docs/`)**:
   - Dedicated documentation directory covering Helm/OCI consumption, hardened security standards, and multi-tier testing outside the root README.
 - **Environment & Tooling (`mise` & `hk`)**:
-  - `mise.toml`: Tool version management (`helm`, `trivy`, `hadolint`, `betterleaks`, `addlicense`, `actionlint`, `shellcheck`, `zizmor`, `hk`, `pkl`, `tombi`, `yamllint`) and task aliases.
-  - `hk.pkl`: Git hooks and checks enforcing Conventional Commits, branch protection, secret scanning (`betterleaks`), Dockerfile linting (`hadolint`), Helm linting, IaC misconfiguration scanning (`trivy config`), workflow linting (`actionlint`), security audits (`zizmor`), YAML/TOML linting, shell checking (`shellcheck`), and license checks.
+  - `mise.toml`: Tool version management (`helm`, `trivy`, `hadolint`, `betterleaks`, `addlicense`, `arbitre`, `shellcheck`, `zizmor`, `hk`, `pkl`, `tombi`, `yamllint`) and task aliases.
+  - `hk.pkl`: Git hooks and checks enforcing Conventional Commits, branch protection, secret scanning (`betterleaks`), Dockerfile linting (`hadolint`), Helm linting, IaC misconfiguration scanning (`trivy config`), workflow linting (`arbitre`), security audits (`zizmor`), YAML/TOML linting, shell checking (`shellcheck`), and license checks.
 - **GitHub Actions CI (`.github/workflows/`)**:
-  - Reusable workflows powered by [`joeckr/ci-templates`](https://github.com/joeckr/ci-templates) (`v1.25.3`):
-    - `lint.yml`: Lints GitHub Actions workflows (`actionlint`), Conventional Commits (`commitlint`), Dockerfiles (`hadolint`), and shell scripts (`shellcheck`).
+  - Reusable workflows powered by [`joeckr/ci-templates`](https://github.com/joeckr/ci-templates) (`v1.28.0`):
+    - `lint.yml`: Lints GitHub Actions workflows (`arbitre`), Conventional Commits (`commitlint`), Dockerfiles (`hadolint`), and shell scripts (`shellcheck`).
     - `security.yml`: Scans commits and PRs for secret leaks (`betterleaks`), generates SBOMs (`sbom`), scans filesystem vulnerabilities (`trivy-fs`), scans `deploy/` IaC misconfigurations (`trivy-config`), and audits workflows (`zizmor`).
     - `trivy-image.yml`: Scheduled weekly CVE scans against the published GHCR container image.
     - `release.yml`: Automated Semantic Versioning, `deploy/helm/Chart.yaml` version syncing, multi-arch OCI image builds with attestations, and publishing both the image and Helm chart to GHCR.
     - `test_release.yml`: PR dry-run preview for Semantic Versioning, OCI image builds, and Helm chart packaging.
-    - `cleanup-ghcr.yml` & `dependabot-auto-merge.yml`: Scheduled GHCR package retention cleanup and automated Dependabot merges.
 
 ---
 
@@ -46,10 +45,8 @@ Extended guides live under [`docs/`](docs/README.md):
 ```text
 .
 ├── .github/
-│   ├── dependabot.yml
 │   └── workflows/
 │       ├── cleanup-ghcr.yml         # Scheduled GHCR untagged image cleanup
-│       ├── dependabot-auto-merge.yml
 │       ├── lint.yml                 # Lints workflows, commits, Dockerfile, and shell scripts
 │       ├── release.yml              # Semantic release, OCI build, and Helm chart push to GHCR
 │       ├── security.yml             # Secret, SBOM, Trivy FS/config, and zizmor audits
